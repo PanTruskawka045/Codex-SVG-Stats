@@ -109,22 +109,20 @@ For macOS, Linux, or other systems, do not use the PowerShell script directly un
 
 ## Deploy To Vercel
 
-1. Push this repository to GitHub, GitLab, or Bitbucket.
-
-2. Create a Neon database:
+1. Create a Neon database:
 
    - Open the Neon dashboard.
    - Create a new project.
    - Copy the pooled connection string.
    - Keep it available as `DATABASE_URL`.
 
-3. Run the migration in Neon:
+2. Run the migration in Neon:
 
    - Open the Neon SQL editor.
    - Paste the contents of `migrations/001_create_database_schema.sql`.
    - Run it.
 
-4. Create your first user and API key:
+3. Create your first user and API key:
 
    ```sql
    INSERT INTO user_api_keys (user_uuid, api_key)
@@ -134,21 +132,34 @@ For macOS, Linux, or other systems, do not use the PowerShell script directly un
 
    Save the returned `user_uuid`. You will use it in the image URL.
 
-5. Import the repository in Vercel:
+4. Install and log in to the Vercel CLI:
 
-   - Go to the Vercel dashboard.
-   - Click "Add New..." and choose "Project".
-   - Select the repository.
-   - Keep the default framework settings. This project uses Vercel Serverless Functions from the `api/` directory.
+   ```bash
+   npm i -g vercel
+   vercel login
+   ```
 
-6. Add the environment variable:
+5. From the downloaded repository directory, link the project:
 
-   - Open the project settings in Vercel.
-   - Go to "Environment Variables".
-   - Add `DATABASE_URL` with your Neon connection string.
-   - Enable it for Production, Preview, and Development as needed.
+   ```bash
+   vercel link
+   ```
 
-7. Deploy the project.
+   Follow the prompts. You can create a new Vercel project from this directory or link it to an existing one.
+
+6. Add the production database URL:
+
+   ```bash
+   vercel env add DATABASE_URL production
+   ```
+
+   Paste your Neon connection string when prompted.
+
+7. Deploy to production:
+
+   ```bash
+   vercel --prod
+   ```
 
 8. Confirm the API is live:
 
